@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import OrganisationsExplorer from "@/components/OrganisationsExplorer";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
 export const metadata: Metadata = {
   title: "Our Organisations | Department of Defence Production",
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function OurOrganisationsPage() {
   return (
-    <>
+    <SkeletonLoading>
       <main id="main-content" className="flex-1">
         {/* Hero */}
         <section className="relative overflow-hidden bg-navy-900">
@@ -41,6 +42,6 @@ export default function OurOrganisationsPage() {
 
         <OrganisationsExplorer />
       </main>
-    </>
+    </SkeletonLoading>
   );
 }

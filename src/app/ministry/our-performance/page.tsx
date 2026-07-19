@@ -20,6 +20,7 @@ import {
   impactProgress,
   type UpdateFrequency,
 } from "@/lib/performance";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
 const frequencyMeta: Record<
   UpdateFrequency,
@@ -51,11 +52,9 @@ export const metadata: Metadata = {
     "Real-time monitoring of strategic defence production metrics, export targets, and innovation milestones across the Ministry of Defence ecosystem.",
 };
 
-export default async function OurPerformancePage() {
-  await new Promise((r) => setTimeout(r, 1000)); // temp delay
-
+export default function OurPerformancePage() {
   return (
-    <>
+    <SkeletonLoading>
       <main id="main-content" className="flex-1 bg-slate-050">
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           {/* Page header */}
@@ -426,6 +425,6 @@ export default async function OurPerformancePage() {
           </section>
         </div>
       </main>
-    </>
+    </SkeletonLoading>
   );
 }

@@ -6,6 +6,7 @@ import DataTable, { DataTableColumn } from "@/components/shared/DataTable";
 import PageHero from "@/components/shared/PageHero";
 import { ToolbarButton } from "@/components/shared/ToolBarAtoms";
 import PaginationFooter from "@/components/shared/PaginationFooter";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
 export const metadata: Metadata = {
   title: "Annual Reports | Department of Defence Production",
@@ -68,11 +69,9 @@ const columns: DataTableColumn<AnnualReport>[] = [
   },
 ];
 
-export default async function AnnualReportPage() {
-  await new Promise((r) => setTimeout(r, 1000)); // temp delay
-
+export default function AnnualReportPage() {
   return (
-    <>
+    <SkeletonLoading>
       <main id="main-content" className="flex-1">
         <PageHero
           image="https://commons.wikimedia.org/wiki/Special:FilePath/Delhi%2C%20India%2C%20Secretariat%20Building%20(Central%20Secretariat).jpg"
@@ -162,6 +161,6 @@ export default async function AnnualReportPage() {
           </div>
         </section>
       </main>
-    </>
+    </SkeletonLoading>
   );
 }

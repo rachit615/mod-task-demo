@@ -10,6 +10,7 @@ import {
 import PageHero from "@/components/shared/PageHero";
 import { FilterSelect } from "@/components/shared/ToolBarAtoms";
 import PaginationFooter from "@/components/shared/PaginationFooter";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
 export const metadata: Metadata = {
   title: "Competitions and Awards | Department of Defence Production",
@@ -69,11 +70,9 @@ const columns: DataTableColumn<Competition>[] = [
   },
 ];
 
-export default async function CompetitionsAndAwardsPage() {
-  await new Promise((r) => setTimeout(r, 1000)); // temp delay
-
+export default function CompetitionsAndAwardsPage() {
   return (
-    <>
+    <SkeletonLoading>
       <main id="main-content" className="flex-1">
         <PageHero
           image="https://commons.wikimedia.org/wiki/Special:FilePath/Dual%20Tejas%20sortie%20during%20SQ%2018%20commissioning%20ceremony.jpg"
@@ -124,6 +123,6 @@ export default async function CompetitionsAndAwardsPage() {
           />
         </section>
       </main>
-    </>
+    </SkeletonLoading>
   );
 }

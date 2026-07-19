@@ -15,6 +15,7 @@ import { ToolbarButton } from "@/components/shared/ToolBarAtoms";
 import StatBentoGrid from "@/components/shared/StatBentoGrid";
 import PaginationFooter from "@/components/shared/PaginationFooter";
 import PageHero from "@/components/shared/PageHero";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
 export const metadata: Metadata = {
   title: "Acts and Policies | Department of Defence Production",
@@ -77,7 +78,7 @@ const columns: DataTableColumn<Policy>[] = [
 
 export default function ActsAndPoliciesPage() {
   return (
-    <>
+    <SkeletonLoading>
       <main id="main-content" className="flex-1">
         <PageHero
           image="https://commons.wikimedia.org/wiki/Special:FilePath/Central%20dome%20of%20Secretariat%20Building%2C%20New%20Delhi.jpg"
@@ -165,6 +166,6 @@ export default function ActsAndPoliciesPage() {
           </div>
         </section>
       </main>
-    </>
+    </SkeletonLoading>
   );
 }

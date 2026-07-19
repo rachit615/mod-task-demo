@@ -6,6 +6,7 @@ import PageHero from "@/components/shared/PageHero";
 import { newsCategoryStyles, NewsItem, newsItems } from "@/lib/whatsnewData";
 import PaginationFooter from "@/components/shared/PaginationFooter";
 import { ToolbarButton } from "@/components/shared/ToolBarAtoms";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
 export const metadata: Metadata = {
   title: "What's New | Department of Defence Production",
@@ -74,7 +75,7 @@ const columns: DataTableColumn<NewsItem>[] = [
 
 export default function WhatsNewPage() {
   return (
-    <>
+    <SkeletonLoading>
       <main id="main-content" className="flex-1">
         <PageHero
           image="https://commons.wikimedia.org/wiki/Special:FilePath/The%20T-90%20Tanks%20Bheeshma%20passes%20through%20the%20Rajpath%20during%20the%2060th%20Republic%20Day%20Parade-2009%2C%20in%20New%20Delhi%20on%20January%2026%2C%202009.jpg"
@@ -116,6 +117,6 @@ export default function WhatsNewPage() {
           />
         </section>
       </main>
-    </>
+    </SkeletonLoading>
   );
 }

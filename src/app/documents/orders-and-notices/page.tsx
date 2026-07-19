@@ -7,6 +7,7 @@ import PageHero from "@/components/shared/PageHero";
 import PillTabs from "@/components/shared/PillTabs";
 import { ToolbarButton } from "@/components/shared/ToolBarAtoms";
 import PaginationFooter from "@/components/shared/PaginationFooter";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
 export const metadata: Metadata = {
   title: "Orders and Notices | Department of Defence Production",
@@ -65,11 +66,9 @@ const columns: DataTableColumn<Notice>[] = [
   },
 ];
 
-export default async function OrdersAndNoticesPage() {
-  await new Promise((r) => setTimeout(r, 1000)); // temp delay
-
+export default function OrdersAndNoticesPage() {
   return (
-    <>
+    <SkeletonLoading>
       <main id="main-content" className="flex-1">
         <PageHero
           image="https://commons.wikimedia.org/wiki/Special:FilePath/North%20Block%20of%20Secretariat%20Building%2C%20New%20Delhi.JPG"
@@ -123,6 +122,6 @@ export default async function OrdersAndNoticesPage() {
           </div>
         </section>
       </main>
-    </>
+    </SkeletonLoading>
   );
 }

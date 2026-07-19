@@ -6,11 +6,11 @@ import KeyOfferings from "@/components/KeyOfferings";
 import NewsSection from "@/components/NewsSection";
 import Personas from "@/components/Personas";
 import LinksAndPartners from "@/components/LinksAndPartners";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
-export default async function Home() {
-  await new Promise((r) => setTimeout(r, 1000));
+export default function Home() {
   return (
-    <>
+    <SkeletonLoading>
       <a
         href="#main-content"
         className="skip-link sr-only focus:not-sr-only fixed left-2 top-2 z-[100] -translate-y-24 rounded-sm bg-gold-500 px-4 py-2 text-sm font-semibold text-navy-900 transition-transform"
@@ -27,6 +27,6 @@ export default async function Home() {
         <Personas />
         <LinksAndPartners />
       </main>
-    </>
+    </SkeletonLoading>
   );
 }

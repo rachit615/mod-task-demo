@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import OrgChart from "@/components/OrgChart";
+import SkeletonLoading from "@/components/shared/SkeletonLoading";
 
 export const metadata: Metadata = {
   title: "Our Team | Department of Defence Production",
@@ -7,11 +8,9 @@ export const metadata: Metadata = {
     "Leadership hierarchy of the Department of Defence Production, Ministry of Defence, Government of India.",
 };
 
-export default async function OurTeamPage() {
-  await new Promise((r) => setTimeout(r, 1000)); // temp delay
-
+export default function OurTeamPage() {
   return (
-    <>
+    <SkeletonLoading>
       <main id="main-content" className="flex-1">
         <section className="bg-white pb-4 pt-14 text-center sm:pt-16">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
@@ -36,6 +35,6 @@ export default async function OurTeamPage() {
           <OrgChart />
         </section>
       </main>
-    </>
+    </SkeletonLoading>
   );
 }
