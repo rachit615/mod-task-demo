@@ -1,0 +1,111 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #14181f;
+
+  /* DDP brand tokens */
+  --navy-900: #001c4d;
+  --navy-800: #003087;
+  --navy-700: #0a3fa0;
+  --navy-050: #eef2fa;
+  --gold-600: #a87908;
+  --gold-500: #c8960c;
+  --gold-300: #e7c669;
+  --gold-100: #faf1da;
+  --slate-050: #f4f6f9;
+  --slate-100: #e8ecf2;
+  --slate-300: #c3cbd8;
+  --slate-500: #5c6779;
+  --slate-700: #333d4d;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-navy-900: var(--navy-900);
+  --color-navy-800: var(--navy-800);
+  --color-navy-700: var(--navy-700);
+  --color-navy-050: var(--navy-050);
+  --color-gold-600: var(--gold-600);
+  --color-gold-500: var(--gold-500);
+  --color-gold-300: var(--gold-300);
+  --color-gold-100: var(--gold-100);
+  --color-slate-050: var(--slate-050);
+  --color-slate-100: var(--slate-100);
+  --color-slate-300: var(--slate-300);
+  --color-slate-500: var(--slate-500);
+  --color-slate-700: var(--slate-700);
+  --font-sans:
+    var(--font-inter), var(--font-noto), "Segoe UI", Arial, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+/* Chevron / insignia motif used as a section-transition signature */
+.chevron-rule {
+  height: 10px;
+  background-image: repeating-linear-gradient(
+    135deg,
+    var(--gold-500) 0px,
+    var(--gold-500) 2px,
+    transparent 2px,
+    transparent 16px
+  );
+  background-color: var(--navy-900);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 30px -10px rgba(0, 48, 135, 0.15);
+  border-top-color: #fec644;
+}
+.skip-link:focus {
+  transform: translateY(0%);
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(90deg, #e3e2ea 25%, #f4f3fb 50%, #e3e2ea 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+    "FILL" 0,
+    "wght" 400,
+    "GRAD" 0,
+    "opsz" 24;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
