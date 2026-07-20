@@ -3,22 +3,26 @@ export default function LoadingPage() {
     <div className="flex min-h-screen flex-col bg-[#faf8ff]">
       {/* 1. Hero Section Skeleton */}
       <section className="relative w-full h-[600px] bg-[#e3e2ea] overflow-hidden">
-        <div className="absolute inset-0 skeleton-shimmer" />
-        <div className="relative z-10 max-w-container-max mx-auto px-[2.5rem] h-full flex flex-col justify-center gap-6">
+        <div className="absolute inset-0 skeleton-shimmer-hero" />
+        <div className="relative bg-white z-10 max-w-container-max mx-auto px-4 sm:px-[2.5rem] h-full flex flex-col justify-start  gap-6">
+          <div className="h-24 sm:h-20 "></div>
+
+          <div className="h-4 w-1/2 bg-[#e3e2ea] rounded animate-pulse" />
+
           {/* Headline */}
-          <div className="h-12 w-2/3 bg-[#ffffff]/30 rounded-xl animate-pulse" />
+          <div className="h-12 w-[85%] sm:w-[60%] bg-[#e3e2ea] rounded sm:rounded-xl animate-pulse" />
           {/* Subtext */}
           <div className="space-y-3">
-            <div className="h-4 w-1/2 bg-[#ffffff]/30 rounded animate-pulse" />
-            <div className="h-4 w-1/3 bg-[#ffffff]/30 rounded animate-pulse" />
+            <div className="h-4 w-1/2 bg-[#e3e2ea] rounded animate-pulse" />
+            <div className="h-4 w-1/3 bg-[#e3e2ea] rounded animate-pulse" />
           </div>
           {/* CTA Button */}
-          <div className="h-12 w-48 bg-surface-container-highest rounded-xl animate-pulse mt-4" />
+          <div className="h-10 w-35 bg-[#e3e2ea] rounded-sm animate-pulse mt-4" />
         </div>
       </section>
 
       {/* 2. Ministerial Section Skeleton */}
-      <section className="max-w-container-max mx-auto px-[2.5rem] py-[4rem] w-full">
+      <section className="max-w-container-max mx-auto px-4  sm:px-[2.5rem] py-[4rem] w-full">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-[1.5rem]">
           {[0, 1].map((i) => (
             <div

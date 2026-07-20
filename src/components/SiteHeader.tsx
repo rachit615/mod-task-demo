@@ -87,7 +87,7 @@ export default function SiteHeader() {
               onMouseLeave={() => setOpenMenu(null)}
             >
               <button
-                className="flex h-full items-center gap-1 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-700"
+                className="flex h-full cursor-pointer items-center gap-1 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-700"
                 aria-expanded={openMenu === menu.label}
                 onClick={() => {
                   setOpenMenu((m) => (m === menu.label ? null : menu.label));
@@ -172,6 +172,7 @@ export default function SiteHeader() {
                           key={item.label}
                           onClick={() => {
                             setMobileOpen(false);
+                            setOpenMenu(null);
                           }}
                         >
                           <Link
