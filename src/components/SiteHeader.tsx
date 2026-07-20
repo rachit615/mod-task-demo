@@ -16,7 +16,7 @@ export default function SiteHeader() {
       <TopBar />
 
       <div className="border-b border-slate-100">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-2.5 py-2 sm:px-6 lg:px-8">
           <Link href="/" className="flex items-center gap-3">
             <Image
               src="https://commons.wikimedia.org/wiki/Special:FilePath/Emblem_of_India.svg"
@@ -26,10 +26,10 @@ export default function SiteHeader() {
               className="h-11 w-11 shrink-0"
             />
             <span className="leading-tight">
-              <span className="block text-xs font-medium text-slate-500">
+              <span className="block text-xs font-medium text-slate-500 whitespace-nowrap">
                 Government of India · Ministry of Defence
               </span>
-              <span className="block text-base font-bold text-navy-800 sm:text-lg">
+              <span className="block text-xs font-bold text-navy-800 sm:text-lg whitespace-nowrap">
                 Department of Defence Production
               </span>
             </span>
@@ -59,16 +59,17 @@ export default function SiteHeader() {
             aria-expanded={mobileOpen}
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
           >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+            {mobileOpen ? (
+              <X className="h-5 w-5" />
+            ) : (
+              <Menu className="h-5 w-5" />
+            )}
           </button>
         </div>
       </div>
 
       {/* Desktop nav */}
-      <nav
-        aria-label="Primary"
-        className="hidden bg-navy-800 lg:block"
-      >
+      <nav aria-label="Primary" className="hidden bg-navy-800 lg:block">
         <ul className="mx-auto flex max-w-7xl items-stretch px-4 sm:px-6 lg:px-8">
           <li>
             <Link
@@ -88,9 +89,9 @@ export default function SiteHeader() {
               <button
                 className="flex h-full items-center gap-1 px-4 py-3 text-sm font-semibold text-white hover:bg-navy-700"
                 aria-expanded={openMenu === menu.label}
-                onClick={() =>
-                  setOpenMenu((m) => (m === menu.label ? null : menu.label))
-                }
+                onClick={() => {
+                  setOpenMenu((m) => (m === menu.label ? null : menu.label));
+                }}
               >
                 {menu.label}
                 <ChevronDown className="h-3.5 w-3.5" aria-hidden />
@@ -124,7 +125,10 @@ export default function SiteHeader() {
 
       {/* Mobile nav */}
       {mobileOpen && (
-        <nav aria-label="Primary" className="border-t border-slate-100 bg-white lg:hidden">
+        <nav
+          aria-label="Primary"
+          className="border-t border-slate-100 bg-white lg:hidden"
+        >
           <div className="px-4 py-3">
             <div className="mb-3 flex items-center gap-2 rounded-sm border border-slate-300 px-3 py-2">
               <Search className="h-4 w-4 text-slate-500" aria-hidden />
@@ -137,7 +141,10 @@ export default function SiteHeader() {
             </div>
             <ul className="divide-y divide-slate-100">
               <li>
-                <Link href="/" className="block py-2.5 text-sm font-semibold text-navy-800">
+                <Link
+                  href="/"
+                  className="block py-2.5 text-sm font-semibold text-navy-800"
+                >
                   Home
                 </Link>
               </li>
@@ -161,7 +168,12 @@ export default function SiteHeader() {
                   {openMenu === menu.label && (
                     <ul className="pb-2 pl-3">
                       {menu.items.map((item) => (
-                        <li key={item.label}>
+                        <li
+                          key={item.label}
+                          onClick={() => {
+                            setMobileOpen(false);
+                          }}
+                        >
                           <Link
                             href={item.href}
                             className="block py-2 text-sm text-slate-700"
